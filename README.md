@@ -57,16 +57,6 @@ Every run writes a JSONL log to `runs/` with each model turn and tool call.
 5. Quality depends on the model. The eval suite exists so you can measure it instead of trusting a demo.
 6. Large repos: files over 1 MB are skipped, reads are capped at 400 lines, command output at 8 KB.
 
-## Testing
-
-```bash
-python -m pytest -q                   # 94 offline tests, no API key needed
-python evals/run_evals.py             # 5 real-model tasks; costs tokens; writes evals/results.json
-python evals/run_evals.py --only 2,5
-```
-
-The evals check outcomes, not just "did it say done": task 4 mutates the implementation to prove the agent's tests
-catch bugs, and task 5 rejects a patch to the symptom instead of the root cause.
 
 ## Example run
 
